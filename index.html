@@ -28,6 +28,7 @@
 <link rel="icon" href="./favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="./icon-512.png" type="image/png" sizes="512x512">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Wegweiser Deutsch", "url": "https://kentpratama.github.io/wegweiser-deutsch/", "author": {"@id": "https://kentpratama.github.io/wegweiser-deutsch/#kent"}}, {"@type": "Person", "@id": "https://kentpratama.github.io/wegweiser-deutsch/#kent", "name": "Christopher Kent Pratama", "url": "https://kentpratama.github.io/", "sameAs": ["https://github.com/kentpratama", "https://www.linkedin.com/in/christopher-kent-pratama/"]}]}</script>
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
@@ -997,6 +998,22 @@ background:linear-gradient(#1b1840,#1b1840) padding-box,linear-gradient(120deg,#
 .top::after{content:"";position:absolute;top:100%;left:0;right:0;height:22px;pointer-events:none;
 background:radial-gradient(circle at 100% 100%,transparent 21.5px,var(--bg) 22px) left top/22px 22px no-repeat,radial-gradient(circle at 0 100%,transparent 21.5px,var(--bg) 22px) right top/22px 22px no-repeat}
 @media (min-width:900px){.top::after{background-position:left 282px top,right top}}
+
+/* three lessons per unit: outer nodes sit on the ends of the dashed line */
+.road{justify-content:space-between}.road .node{flex:0 0 25%}
+/* GitHub button has its own red so it does not look like LinkedIn */
+.cr-links .cr-gh{--k:#e5383b;--kd:#9e1c22}
+/* credit card in the light theme */
+:root[data-theme="light"] .credit{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#7d5cff,#4f86ff,#1fbf86,#f0a500,#ff5c7a,#7d5cff) border-box;background-size:100% 100%,300% 100%;box-shadow:0 8px 24px rgba(60,45,140,.12)}
+:root[data-theme="light"] .cr-by{color:#6a6494}
+:root[data-theme="light"] .cr-name{background:linear-gradient(90deg,#b86e00,#d6336c,#2b55c9,#0e8a5f);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .cr-links a:focus-visible{outline-color:#2b1f6b}
+@media (prefers-color-scheme:light){
+:root:not([data-theme]) .credit{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#7d5cff,#4f86ff,#1fbf86,#f0a500,#ff5c7a,#7d5cff) border-box;background-size:100% 100%,300% 100%;box-shadow:0 8px 24px rgba(60,45,140,.12)}
+:root:not([data-theme]) .cr-by{color:#6a6494}
+:root:not([data-theme]) .cr-name{background:linear-gradient(90deg,#b86e00,#d6336c,#2b55c9,#0e8a5f);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root:not([data-theme]) .cr-links a:focus-visible{outline-color:#2b1f6b}
+}
 </style>
 </head>
 <body>
