@@ -1014,6 +1014,10 @@ background:radial-gradient(circle at 100% 100%,transparent 21.5px,var(--bg) 22px
 :root:not([data-theme]) .cr-name{background:linear-gradient(90deg,#b86e00,#d6336c,#2b55c9,#0e8a5f);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root:not([data-theme]) .cr-links a:focus-visible{outline-color:#2b1f6b}
 }
+
+.modal.dlg{position:fixed;z-index:60}
+.dlgbtns{display:flex;gap:10px;width:100%;margin-top:8px}.dlgbtns .btn{flex:1;min-width:0}
+.dlgin{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px var(--f-display);text-align:center}
 </style>
 </head>
 <body>
@@ -4107,7 +4111,8 @@ async function onUser(u){
     const c=readDoc(await userRef().get({source:'server'}));
     const mine=lsGet(OWNER)===u.uid;
     if(!state.name&&u.displayName)state.name=u.displayName.split(' ')[0].slice(0,20);
-    if(c){ /* account already exists: a guest is replaced by it */
+    if(!mine&&c&&!c.onboard&&!hasProgress(c))state.epoch=Math.max(state.epoch||0,c.epoch||0);
+    if(c&&(mine||c.onboard||hasProgress(c))){ /* account already exists: a guest is replaced by it */
       state=mine?mergeState(state,c):c;state.gate=1;grantJump();storeLocal();applyTheme();link();queuePush()}
     else if(!mine&&hasProgress(state)){ACC.ask=true;ACC.busy=false;refresh()}
     else{link();pushNow()}
@@ -4164,11 +4169,36 @@ function askHTML(){
   return '<div class="ob gate"><div class="ob-in gcard"><div class="gemb">'+ICON.star+'</div><h1>New Google Account</h1><p class="rd-ctx">You already have guest progress: <b>'+state.xp+' XP</b>. What should this account start with?</p>'+
     '<button class="gbtn keep" data-act="gkeep">Continue My Guest Progress</button><button class="gguest" data-act="gfresh">Start Over</button><p class="gfine">Start Over deletes the guest progress on this device.</p></div></div>';
 }
+const delWord=()=>(state.name||'').trim()||'DELETE';
+const delOk=()=>String(ui.dlgText||'').trim().toLowerCase()===delWord().toLowerCase();
+function dlgHTML(){
+  const d=ui.dlg;if(!d)return '';
+  const box=(title,body,btns)=>'<div class="modal dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="mcard"><div class="mic">'+ICON.alert+'</div><h3 id="dt">'+title+'</h3>'+body+'<div class="dlgbtns">'+btns+'</div></div></div>';
+  const no='<button class="btn sec" data-act="dlg-no"'+(ui.dlgBusy?' disabled':'')+'>Cancel</button>';
+  if(d==='out')return box('Log Out?','<p>Are you sure you want to log out? Your progress stays saved in your Google account.</p>',no+'<button class="btn danger" data-act="out-yes">Log Out</button>');
+  if(d==='del1')return box('Delete Data?','<p>This removes all your XP, streak, stars, badges and cards'+(ACC.linked?' from your Google account and every device':'')+'.</p>',no+'<button class="btn danger" data-act="del-2">Yes, Continue</button>');
+  if(d==='del2')return box('Type Your Nickname','<p>Type <b>'+esc(delWord())+'</b> to continue.</p><input id="delname" class="dlgin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your nickname" value="'+esc(ui.dlgText||'')+'">',no+'<button class="btn danger" id="delnext" data-act="del-3"'+(delOk()?'':' disabled')+'>Next</button>');
+  return box('Last Chance','<p>Are you sure? Once deleted, your data <b>cannot be brought back</b>.</p>'+(ui.dlgErr?'<p class="accmsg" role="alert">'+esc(ui.dlgErr)+'</p>':''),no+'<button class="btn danger" data-act="del-yes"'+(ui.dlgBusy?' disabled':'')+'>'+(ui.dlgBusy?'Deleting…':'Delete Forever')+'</button>');
+}
+/* wipe progress; for an account the cloud copy is replaced too, with a higher epoch so other devices drop theirs */
+async function deleteData(){
+  const fresh=blank();fresh.set=state.set;fresh.look=state.look;fresh.epoch=(state.epoch||0)+1;fresh.ts=Date.now();
+  if(lsGet(OWNER)){
+    if(!ACC.linked){ui.dlgErr='Connect to the internet and wait until you are signed in, then try again.';render();return}
+    ui.dlgBusy=true;ui.dlgErr='';clearTimeout(pushT);pushT=null;if(unsub){unsub();unsub=null}ACC.linked=false;render();
+    try{const ref=userRef();await fbDb.runTransaction(async t=>{await t.get(ref);t.set(ref,toDoc(fresh))})}
+    catch(e){ui.dlgBusy=false;ACC.linked=true;watch();ui.dlgErr='Could not delete. Check your internet connection and try again.';render();return}
+    lsSet(OWNER,'');try{await fbAuth.signOut()}catch(e){}
+  }
+  state=fresh;storeLocal();ui.dlg='';ui.dlgBusy=false;ui.view='home';applyTheme();render();toast('Your data has been deleted');
+}
+document.addEventListener('input',e=>{if(e.target.id==='delname'){ui.dlgText=e.target.value;const n=$('#delnext');if(n)n.disabled=!delOk()}});
+document.addEventListener('keydown',e=>{if(!ui.dlg)return;if(e.key==='Escape'){e.stopImmediatePropagation();H['dlg-no']()}else if(e.key==='Enter'&&e.target.id==='delname'){e.preventDefault();e.stopImmediatePropagation();H['del-3']()}},true);
 function accountCard(){
   if(ACC.user&&ACC.linked){const u=ACC.user;
     return '<section class="card sets acc"><p class="eyebrow">Account</p><div class="accrow">'+GLOGO+'<div style="min-width:0"><b>'+esc(u.displayName||'Google Account')+'</b><span class="d">'+esc(u.email||'')+'</span></div></div>'+
       '<p class="note-line">'+ICON.info+'<span>'+(ACC.sync==='offline'?'Offline. Your progress will upload when you are back online.':'Progress is saved to your Google account.')+'</span></p>'+
-      (ACC.confirmOut?'<p>Your latest progress has not been uploaded yet. Sign out anyway and lose it?</p><div style="display:flex;gap:8px"><button class="btn sec sm" data-act="gout-no">Stay</button><button class="btn danger sm" data-act="gout-force">Sign Out Anyway</button></div>':'<button class="btn sec sm" data-act="gout"'+(ACC.busy?' disabled':'')+'>Sign Out</button>')+'</section>';
+      (ACC.confirmOut?'<p>Your latest progress has not been uploaded yet. Sign out anyway and lose it?</p><div style="display:flex;gap:8px"><button class="btn sec sm" data-act="gout-no">Stay</button><button class="btn danger sm" data-act="gout-force">Sign Out Anyway</button></div>':'<button class="btn sec sm" data-act="gout"'+(ACC.busy?' disabled':'')+'>Log Out</button>')+'</section>';
   }
   return '<section class="card sets acc"><p class="eyebrow">Account</p><p class="note-line">'+ICON.info+'<span>You are playing as a guest. Progress is saved in this browser only.</span></p>'+gBtn('Sign In With Google')+accMsg()+'</section>';
 }
@@ -4371,7 +4401,7 @@ function settingsHTML(){
       rowHTML('Skill Check','Retake the placement questions to jump ahead.','<button class="btn sec sm" data-act="reonb">Retake</button>')+
       rowHTML('Show Translations In Readings','Open every reading with translations already visible.',swHTML('trDefault','Show translations'))+'</section>'+
     '<section class="card sets"><p class="eyebrow">Your Data</p>'+
-      '<div class="reset">'+(ui.confirmReset?'<p>Delete all progress, XP, badges and cards? Your settings stay. This cannot be undone.</p><div style="display:flex;gap:8px"><button class="btn sec sm" data-act="reset-no">Cancel</button><button class="btn danger sm" data-act="reset-yes">Yes, Delete</button></div>':'<button class="btn sec sm" data-act="reset-ask">Reset Progress</button>')+'</div></section>';
+      '<div class="reset"><button class="btn danger sm" data-act="del-1">Delete Data</button></div></section>';
 }
 
 /* session views */
@@ -4503,7 +4533,7 @@ function qHTML(q){
 function render(){
   const root=$('#root');
   document.documentElement.style.overflow=S?'hidden':'';
-  if(!S){root.innerHTML=ACC.ask?askHTML():!state.onboard?onboardHTML():!state.gate?gateHTML():shellHTML();const sg=ui.view+'|'+ui.ptab+'|'+ui.pm+'|'+ui.plv;if(ui._sg!==sg){ui._sg=sg;const c=$('.content');if(c){c.classList.add('enter');setTimeout(()=>c.classList.remove('enter'),900)}}return}
+  if(!S){root.innerHTML=ACC.ask?askHTML():!state.onboard?onboardHTML():!state.gate?gateHTML():shellHTML()+dlgHTML();const sg=ui.view+'|'+ui.ptab+'|'+ui.pm+'|'+ui.plv;if(ui._sg!==sg){ui._sg=sg;const c=$('.content');if(c){c.classList.add('enter');setTimeout(()=>c.classList.remove('enter'),900)}}return}
   const prev=$('.run-body'),same=prev&&S._ph===S.phase&&S._qi===S.qi&&S._pg===S.pg&&S._in===S.intro&&S._i===S.i,sc=same?prev.scrollTop:0;
   S._ph=S.phase;S._qi=S.qi;S._pg=S.pg;S._in=S.intro;S._i=S.i;
   root.innerHTML=sessionHTML();
@@ -4517,7 +4547,7 @@ function render(){
 
 /* ---------- events ---------- */
 const H={
-  go(t){ui.view=t.dataset.v;ui.confirmReset=false;render();pageTo(0)},
+  go(t){ui.view=t.dataset.v;ui.dlg='';render();pageTo(0)},
   start(t){startLesson(t.dataset.u,t.dataset.k)},
   review(){startReview()},
   snd(){state.set.sound=!state.set.sound;save();render();play('tap')},
@@ -4585,17 +4615,20 @@ const H={
   reveal(){S.show=true;render();play('flip')},
   'rate-yes'(){rate(true)},
   'rate-no'(){rate(false)},
-  'reset-ask'(){ui.confirmReset=true;render()},
   sec(t){secretTap(t.dataset.k)},
   gin(){signIn()},
   guest(){state.gate=1;ACC.msg='';save();ui.view='home';render()},
   gkeep(){link();pushNow()},
   gfresh(){const n=state.name,set=state.set,look=state.look;state=blank();state.name=n;state.set=set;state.look=look;state.gate=1;storeLocal();link()},
-  gout(){signOut()},
+  gout(){ui.dlg='out';render()},
   'gout-force'(){signOut(true)},
   'gout-no'(){ACC.confirmOut=false;render()},
-  'reset-no'(){ui.confirmReset=false;render()},
-  'reset-yes'(){const keep={name:state.name,set:state.set,epoch:(state.epoch||0)+1};state=blank();state.name=keep.name;state.set=keep.set;state.epoch=keep.epoch;state.gate=1;ui.confirmReset=false;save();render()}
+  'del-1'(){ui.dlg='del1';ui.dlgText='';ui.dlgErr='';render()},
+  'del-2'(){ui.dlg='del2';ui.dlgText='';render();const i=$('#delname');if(i)i.focus()},
+  'del-3'(){if(!delOk())return;ui.dlg='del3';render()},
+  'del-yes'(){deleteData()},
+  'dlg-no'(){if(ui.dlgBusy)return;ui.dlg='';ui.dlgErr='';render()},
+  'out-yes'(){ui.dlg='';signOut()},
 };
 const patchCheck=()=>{const b=$('[data-act="check"]');if(b)b.disabled=!canCheck()};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,summary,.vrow');if(!b||b.disabled)return;if(!b.matches('button'))play('tap');if(RM())return;spark(e.clientX,e.clientY,5);const w=document.createElement('span');w.className='tapdot';w.style.left=e.clientX+'px';w.style.top=e.clientY+'px';document.body.appendChild(w);setTimeout(()=>w.remove(),300)},{passive:true});
