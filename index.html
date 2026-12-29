@@ -1021,8 +1021,9 @@ background:radial-gradient(circle at 100% 100%,transparent 21.5px,var(--bg) 22px
 /* quiz: question in the true middle of the screen; top bar stays */
 .run-body.mid .run-in{padding-bottom:0}
 .run-body.mid{padding-block:8px}
+/* centre = halfway between the top of the screen and the bottom panel */
+@media (min-height:700px){.run-body.mid{padding-block:8px 72px}}
 @media (min-width:900px) and (min-height:760px){
-  .run-body.mid{padding-block:92px 0}
   .run-body.mid+.bar{min-height:156px;display:flex;flex-direction:column;justify-content:center}
   .run-body.mid+.bar>.bar-in{width:100%}
 }
