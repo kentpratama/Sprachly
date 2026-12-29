@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wegweiser Deutsch | Christopher Kent Pratama</title>
-<meta name="description" content="Wegweiser Deutsch is a free German learning course by Christopher Kent Pratama with lessons, short stories, article training and writing practice.">
+<meta name="description" content="Wegweiser Deutsch is a free German learning course with short lessons, easy stories, der die das article training, and sentence and writing practice.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://kentpratama.github.io/wegweiser-deutsch/">
 <meta name="author" content="Christopher Kent Pratama">
 <meta name="theme-color" content="#100e28">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wegweiser Deutsch | Christopher Kent Pratama">
-<meta property="og:description" content="Wegweiser Deutsch is a free German learning course by Christopher Kent Pratama with lessons, short stories, article training and writing practice.">
+<meta property="og:description" content="Wegweiser Deutsch is a free German learning course with short lessons, easy stories, der die das article training, and sentence and writing practice.">
 <meta property="og:url" content="https://kentpratama.github.io/wegweiser-deutsch/">
 <meta property="og:site_name" content="Wegweiser Deutsch">
 <meta property="og:image" content="https://kentpratama.github.io/wegweiser-deutsch/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Wegweiser Deutsch: Learn Words, Nail Articles, Write German">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wegweiser Deutsch | Christopher Kent Pratama">
-<meta name="twitter:description" content="Wegweiser Deutsch is a free German learning course by Christopher Kent Pratama with lessons, short stories, article training and writing practice.">
+<meta name="twitter:description" content="Wegweiser Deutsch is a free German learning course with short lessons, easy stories, der die das article training, and sentence and writing practice.">
 <meta name="twitter:image" content="https://kentpratama.github.io/wegweiser-deutsch/og-image.png">
 <meta name="twitter:image:alt" content="Wegweiser Deutsch: Learn Words, Nail Articles, Write German">
 <link rel="icon" href="./favicon.ico" sizes="48x48">
@@ -1018,10 +1018,18 @@ background:radial-gradient(circle at 100% 100%,transparent 21.5px,var(--bg) 22px
 .modal.dlg{position:fixed;z-index:60}
 .dlgbtns{display:flex;gap:10px;width:100%;margin-top:8px}.dlgbtns .btn{flex:1;min-width:0}
 .dlgin{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px var(--f-display);text-align:center}
+/* quiz: question in the true middle of the screen; top bar stays */
+.run-body.mid .run-in{padding-bottom:0}
+.run-body.mid{padding-block:8px}
+@media (min-width:900px) and (min-height:760px){
+  .run-body.mid{padding-block:92px 0}
+  .run-body.mid+.bar{min-height:156px;display:flex;flex-direction:column;justify-content:center}
+  .run-body.mid+.bar>.bar-in{width:100%}
+}
 </style>
 </head>
 <body>
-<div id="root"><main style="max-width:560px;margin:0 auto;padding:32px 20px"><h1>Wegweiser Deutsch: learn German step by step</h1><p>A free course in English with units, short stories, article training for der, die and das, and writing practice. Made by Christopher Kent Pratama.</p><noscript><p>Turn on JavaScript to start the lessons.</p></noscript></main></div>
+<div id="root"><main style="max-width:560px;margin:0 auto;padding:32px 20px"><h1>Wegweiser Deutsch | Christopher Kent Pratama</h1><p>A free course in English with units, short stories, article training for der, die and das, and writing practice. Made.</p><noscript><p>Turn on JavaScript to start the lessons.</p></noscript></main></div>
 <script>
 (function(){
 'use strict';
@@ -4481,7 +4489,7 @@ function sessionHTML(){
   const tm=s.timed&&s.phase==='q'?Math.max(0,s.timed.end-Date.now()):0;
   const combo=s.timed&&s.phase==='q'?'<span class="fsc">'+ICON.check+s.first+'</span>'+(s.combo>=1?'<span class="combo'+(s.combo>=5?' hot':'')+'">'+ICON.flame+'x'+s.combo+'</span>':''):s.kind==='lesson'&&s.phase==='q'&&s.combo>=2?'<span class="combo'+(s.combo>=5?' hot':'')+'" aria-label="Combo '+s.combo+'">'+ICON.flame+'x'+s.combo+'</span>':'';
   return '<div class="run" style="--uc:var(--c'+(s.kind==='lesson'?s.u.n:1)+')"><div class="run-top"><button class="x" data-act="quit" aria-label="Leave">'+ICON.cross+'</button>'+(s.timed&&s.phase==='q'?'<div class="pbar tm"><span id="tfill" style="width:'+(tm/(s.timed.dur*1000)*100)+'%"></span></div><b class="tleft'+(tm<=10000?' low':'')+'" id="tleft">'+Math.ceil(tm/1000)+'</b>':(s.phase==='q'&&s.total>1&&s.total<=30?'<div class="segs" aria-hidden="true">'+Array.from({length:s.total},(_,i)=>{const dn=Math.min(s.qi+(s.checked&&s.ok?1:0),s.total);return '<i class="'+(i<dn?'d':i===dn?'c':'')+'"></i>'}).join('')+'</div>':'<div class="pbar"><span></span></div>'))+combo+'</div>'+
-    '<div class="run-body'+(['intro','rq','done','rdone','pdone'].includes(s.phase)?' ctr':'')+'"><div class="run-in">'+body+'</div></div><div class="bar'+cls+'">'+bottom+'</div>'+quit+'</div>';
+    '<div class="run-body'+(['intro','q','rq','done','rdone','pdone'].includes(s.phase)?(s.phase==='q'?' ctr mid':' ctr'):'')+'"><div class="run-in">'+body+'</div></div><div class="bar'+cls+'">'+bottom+'</div>'+quit+'</div>';
 }
 const INS_IMP=/^(Tap|Pick|Type|Write|Fill|Match|Listen|Build|Complete|Solve|Choose|Select|Find|Put|Order|Translate|True Or|Singular Or|Zum Or|Nicht Or|Female)/,INS_WH=/^(What|Which|Where|When|Who|How|Does|Do |Can |Is )/;
 function qmeta(q){const t=q.ins||'';if(q.mean)return {ins:t,ctx:q.mean};{const pm=/^(.*\S)\s+\((.+)\)$/.exec(t);if(pm)return {ins:pm[1],ctx:pm[2],ml:/^(Der|Die|Das)\s/.test(pm[2])?'Noun':'In English'}}if(INS_IMP.test(t))return {ins:t,ctx:''};
