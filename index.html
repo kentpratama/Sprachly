@@ -886,6 +886,41 @@ button{touch-action:manipulation}
 summary:active,.vrow:active{transform:scale(.97);filter:brightness(1.25)}
 .vrow{cursor:pointer}
 
+/* shared reading view */
+.rhero{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:26px;background:linear-gradient(140deg,color-mix(in srgb,var(--uc) 26%,var(--surface)),var(--surface) 70%);border:2px solid color-mix(in srgb,var(--uc) 45%,var(--line));box-shadow:0 5px 0 var(--line)}
+.rhero .roundel{flex:none;width:58px;height:58px;border-radius:18px;background:var(--uc);color:#fff;display:grid;place-items:center}
+.rhero .roundel svg{width:30px;height:30px}
+.rhero>div{min-width:0}
+.rhero .eyebrow{color:var(--uc)} .rhero h2{font-size:30px;font-weight:800;line-height:1.08;margin:3px 0 5px;text-wrap:balance}
+.rhero .rsub{color:var(--ink2);font-size:15px}
+.rmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .rmeta span{padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--uc) 15%,transparent);font:800 12px var(--f-body)}
+.rbar{display:flex;gap:12px;align-items:center;margin-top:16px} .rbar .trbtn{flex:1} .rbar .spk{flex:none;width:50px;height:50px}
+.reader{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.reader .spk{flex:none;width:36px;height:36px;box-shadow:none} .reader .spk svg{width:18px;height:18px}
+.rcard{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:4px 14px 4px 18px}
+.rp{display:flex;gap:10px;align-items:flex-start;padding:14px 0}
+.rp+.rp{border-top:1px solid var(--line)}
+.rtxt{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.reader .de{display:block;font-size:19px;line-height:1.65;font-weight:600}
+.reader q{quotes:none;color:var(--uc);font-weight:700}
+.reader .trl{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--uc) 55%,transparent);color:var(--ink2);font-size:15.5px;line-height:1.5;font-weight:500;animation:fadein .25s ease both}
+.rl{display:flex;gap:10px;align-items:flex-start;max-width:94%}
+.rl.r{align-self:flex-end;flex-direction:row-reverse}
+.rav{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--uc);color:#fff;font:800 17px var(--f-display)}
+.rl.r .rav{background:var(--accent);color:var(--accent-ink)}
+.rcol{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0}
+.rl.r .rcol{align-items:flex-end}
+.rname{font:800 12.5px var(--f-body);color:var(--ink2);padding:0 4px}
+.rrow{display:flex;gap:8px;align-items:flex-end;min-width:0;max-width:100%}
+.rl.r .rrow{flex-direction:row-reverse}
+.rbub{min-width:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:11px 16px;background:var(--surface);border:2px solid var(--line);border-radius:6px 20px 20px 20px}
+.rl.r .rbub{border-radius:20px 6px 20px 20px;background:color-mix(in srgb,var(--uc) 17%,var(--surface));border-color:color-mix(in srgb,var(--uc) 50%,transparent)}
+.rbub.on{border-color:var(--uc)}
+.rtag{font-size:13px;font-style:italic;color:var(--ink2);padding:0 4px}
+.fbm{display:block;margin-top:4px;line-height:1.4} .fbm b{display:block;font-size:16px;color:var(--ink)} .fbm i{display:block;font-style:normal;font-size:14.5px;color:var(--ink2)}
+.rhint{text-align:center;color:var(--ink2);font-size:13.5px;margin-top:14px}
+@media (max-width:480px){.rhero{padding:15px;gap:12px}.rhero .roundel{width:46px;height:46px;border-radius:14px}.rhero .roundel svg{width:24px;height:24px}.rhero h2{font-size:25px}.rl{max-width:100%;gap:8px}.rav{width:32px;height:32px;font-size:15px}.reader .de{font-size:18px}}
+
 /* no visible scrollbars: scroll with wheel, touch or arrow keys */
 *{scrollbar-width:none!important}
 .tchip{display:none!important}
@@ -1602,6 +1637,71 @@ BK('b23','5','Ein Tag In Berlin','Everything Together','A full day with Tom and 
  qf('Tom versteht im Theater alles.',false,'“Tom versteht nicht alles.”'),
  qo('Build: When Does Our Train Leave?',['Wann','fährt','unser','Zug','ab'],'?','Separable verb: abfahren → fährt … ab.')
 ]),
+/* ================= PHASE 6 ================= */
+BK('b24','6','Die Neue Jacke','Clothes And Colours','Mia and her friend Jonas go shopping for a winter jacket.',[
+ ['Es ist Dezember und in Hamburg ist es sehr kalt. Mia braucht eine neue Jacke.','It is December and it is very cold in Hamburg. Mia needs a new jacket.'],
+ ['Am Samstag geht sie mit Jonas in ein Kaufhaus.','On Saturday she goes to a department store with Jonas.'],
+ ['„Wie findest du die rote Jacke?“, fragt Mia. – „Sie ist schön, aber ein bisschen zu klein“, sagt Jonas.','“What do you think of the red jacket?” asks Mia. – “It is nice, but a little too small,” says Jonas.'],
+ ['„Und die blaue hier?“, fragt Mia. – „Die passt dir sehr gut“, sagt Jonas.','“And the blue one here?” asks Mia. – “That one fits you very well,” says Jonas.'],
+ ['Die blaue Jacke kostet sechzig Euro. Mia kauft auch eine schwarze Mütze.','The blue jacket costs sixty euros. Mia also buys a black hat.'],
+ ['Jonas sucht Schuhe. Er findet braune Schuhe, aber sie sind zu teuer.','Jonas is looking for shoes. He finds brown shoes, but they are too expensive.'],
+ ['Dann trinken sie zusammen einen heißen Kakao. Mia ist sehr zufrieden.','Then they drink a hot cocoa together. Mia is very happy.']
+],[
+ qc('The Shopping Trip','Was braucht Mia?',['Eine neue Jacke','Neue Schuhe','Eine Hose','Einen Rock'],'Eine neue Jacke','“Mia braucht eine neue Jacke.”'),
+ qc('The Red Jacket','Was ist das Problem mit der roten Jacke?',['Sie ist zu klein','Sie ist zu groß','Sie ist zu teuer','Sie ist zu alt'],'Sie ist zu klein','“ein bisschen zu klein”.'),
+ qc('The Price','Wie viel kostet die blaue Jacke?',['Sechzig Euro','Sechs Euro','Sechzehn Euro','Siebzig Euro'],'Sechzig Euro','“kostet sechzig Euro”.'),
+ qc('The Hat','Welche Farbe hat die Mütze?',['Schwarz','Blau','Rot','Braun'],'Schwarz','“eine schwarze Mütze”.'),
+ qf('Jonas kauft die braunen Schuhe.',false,'They are too expensive: “sie sind zu teuer”.'),
+ qo('Build: The Jacket Fits You Well.',['Die','Jacke','passt','dir','gut'],'.','passen takes the dative: dir.')
+]),
+BK('b25','6','Ein Schlechter Tag','Feelings And Character','Paul has a bad morning, but his neighbour helps.',[
+ ['Paul ist heute sehr müde. Er hat schlecht geschlafen.','Paul is very tired today. He slept badly.'],
+ ['Sein Bus kommt zu spät und es regnet. Paul ist ein bisschen sauer.','His bus is late and it is raining. Paul is a little annoyed.'],
+ ['Am Nachmittag sieht er seine Nachbarin, Frau Klein. Sie ist immer freundlich und lustig.','In the afternoon he sees his neighbour, Mrs Klein. She is always friendly and funny.'],
+ ['„Du siehst traurig aus. Was ist los?“, fragt sie. – „Ich hatte einen schlechten Tag“, sagt Paul.','“You look sad. What is wrong?” she asks. – “I had a bad day,” says Paul.'],
+ ['„Komm, ich habe Kuchen gebacken“, sagt Frau Klein. – „Oh, das ist sehr nett“, antwortet Paul.','“Come, I have baked a cake,” says Mrs Klein. – “Oh, that is very kind,” answers Paul.'],
+ ['Sie trinken Tee und essen Apfelkuchen. Frau Klein erzählt eine lustige Geschichte.','They drink tea and eat apple cake. Mrs Klein tells a funny story.'],
+ ['Am Abend ist Paul wieder glücklich. Er denkt: Gute Nachbarn sind wichtig.','In the evening Paul is happy again. He thinks: good neighbours are important.']
+],[
+ qc('In The Morning','Wie fühlt sich Paul am Morgen?',['Müde','Glücklich','Hungrig','Krank'],'Müde','“Paul ist heute sehr müde.”'),
+ qc('The Neighbour','Wie ist Frau Klein?',['Freundlich und lustig','Still und streng','Faul','Unhöflich'],'Freundlich und lustig','“immer freundlich und lustig”.'),
+ qc('What She Made','Was hat Frau Klein gebacken?',['Kuchen','Brot','Pizza','Kekse'],'Kuchen','“ich habe Kuchen gebacken”.'),
+ qc('The Drink','Was trinken sie?',['Tee','Kaffee','Saft','Milch'],'Tee','“Sie trinken Tee.”'),
+ qf('Am Abend ist Paul glücklich.',true,'“Am Abend ist Paul wieder glücklich.”'),
+ qo('Build: That Is Very Kind.',['Das','ist','sehr','nett'],'.','Das ist sehr nett.')
+]),
+BK('b26','6','Die Einladung','Parties And Invitations','Sophie invites her friends to her birthday party.',[
+ ['Sophie hat am Freitag Geburtstag. Sie wird zweiundzwanzig Jahre alt.','Sophie has her birthday on Friday. She is turning twenty-two.'],
+ ['Sie schreibt eine Nachricht an ihre Freunde: Ich mache am Samstag eine Party. Kommt ihr?','She writes a message to her friends: I am having a party on Saturday. Are you coming?'],
+ ['Die Party beginnt um neunzehn Uhr in ihrer Wohnung.','The party starts at seven in the evening in her flat.'],
+ ['„Ich komme gern! Soll ich etwas mitbringen?“, fragt Ben. – „Ja, bring bitte Getränke mit“, sagt Sophie.','“I would love to come! Should I bring something?” asks Ben. – “Yes, please bring drinks,” says Sophie.'],
+ ['Clara kann leider nicht kommen. Sie muss am Samstag arbeiten.','Unfortunately Clara cannot come. She has to work on Saturday.'],
+ ['Am Samstag gibt es Musik, Salat und eine große Torte.','On Saturday there is music, salad and a big cake.'],
+ ['Alle singen: Zum Geburtstag viel Glück! Sophie freut sich sehr.','Everyone sings: Happy birthday! Sophie is very pleased.']
+],[
+ qc('The Birthday','Wie alt wird Sophie?',['Zweiundzwanzig','Zwölf','Zwanzig','Zweiunddreißig'],'Zweiundzwanzig','“Sie wird zweiundzwanzig Jahre alt.”'),
+ qc('The Start','Wann beginnt die Party?',['Um neunzehn Uhr','Um neun Uhr','Um siebzehn Uhr','Um zwanzig Uhr'],'Um neunzehn Uhr','“um neunzehn Uhr”.'),
+ qc('What To Bring','Was bringt Ben mit?',['Getränke','Eine Torte','Salat','Blumen'],'Getränke','“bring bitte Getränke mit”.'),
+ qc('Who Is Missing','Warum kommt Clara nicht?',['Sie muss arbeiten','Sie ist krank','Sie ist in Urlaub','Sie hat keine Lust'],'Sie muss arbeiten','“Sie muss am Samstag arbeiten.”'),
+ qf('Die Party ist am Freitag.',false,'Her birthday is on Friday, the party is on Saturday.'),
+ qo('Build: Are You Coming To The Party?',['Kommst','du','zur','Party'],'?','Kommst du zur Party?')
+]),
+BK('b27','6','Gestern Und Heute','Talking About The Past','Leon tells a colleague about his weekend in Köln.',[
+ ['Heute ist Montag. Leon sitzt im Büro und trinkt Kaffee.','Today is Monday. Leon is sitting in the office drinking coffee.'],
+ ['„Was hast du am Wochenende gemacht?“, fragt Nina. – „Ich bin nach Köln gefahren“, sagt Leon.','“What did you do at the weekend?” asks Nina. – “I went to Cologne,” says Leon.'],
+ ['Am Samstag hat er den Dom besucht. Der Dom war sehr groß und schön.','On Saturday he visited the cathedral. The cathedral was very big and beautiful.'],
+ ['Danach hat er am Rhein Fotos gemacht und ein Eis gegessen.','After that he took photos by the Rhine and ate an ice cream.'],
+ ['Am Abend hat er alte Freunde getroffen. Sie haben lange geredet.','In the evening he met old friends. They talked for a long time.'],
+ ['Am Sonntag ist er spät aufgestanden und mit dem Zug nach Hause gefahren.','On Sunday he got up late and went home by train.'],
+ ['„Und du?“, fragt Leon. – „Ich war zu Hause und habe nur geschlafen“, sagt Nina und lacht.','“And you?” asks Leon. – “I was at home and only slept,” says Nina and laughs.']
+],[
+ qc('The Trip','Wohin ist Leon gefahren?',['Nach Köln','Nach Berlin','Nach München','Nach Hamburg'],'Nach Köln','“Ich bin nach Köln gefahren.”'),
+ qc('Saturday','Was hat er zuerst besucht?',['Den Dom','Das Museum','Den Zoo','Das Theater'],'Den Dom','“hat er den Dom besucht”.'),
+ qc('By The River','Was hat er gegessen?',['Ein Eis','Eine Wurst','Einen Kuchen','Eine Pizza'],'Ein Eis','“ein Eis gegessen”.'),
+ qc('Going Home','Wie ist er nach Hause gefahren?',['Mit dem Zug','Mit dem Bus','Mit dem Auto','Mit dem Flugzeug'],'Mit dem Zug','“mit dem Zug nach Hause gefahren”.'),
+ qf('Nina war auch in Köln.',false,'“Ich war zu Hause.”'),
+ qo('Build: I Went To Cologne.',['Ich','bin','nach','Köln','gefahren'],'.','Movement verbs use sein in the Perfekt.')
+])
 ];
 
 const NEWU=[
@@ -2897,7 +2997,7 @@ const BADGES=[
  {id:'bk1',n:'Page Explorer',d:'Finish 3 library books',i:'book',k:1,v:'book',t:()=>nBk()>=3},
  {id:'bk5',n:'Story Seeker',d:'Finish 10 library books',i:'book',k:2,v:'books',t:()=>nBk()>=10},
  {id:'bk12',n:'Lore Master',d:'Finish 18 library books',i:'book',k:3,v:'scroll',t:()=>nBk()>=18},
- {id:'bk23',n:'Grand Archivist',d:'Finish all 23 books',i:'book',k:4,v:'crown',t:()=>nBk()>=23},
+ {id:'bk23',n:'Grand Archivist',d:'Finish every library book',i:'book',k:4,v:'crown',t:()=>nBk()>=BOOKS.length},
  {id:'bk3s',n:'Golden Chapter',d:'3 stars on 8 books',i:'star',k:2,v:'medal',t:()=>Object.keys(state.done).filter(k=>/^b\\d+\\.read$/.test(k)&&state.done[k].stars>=3).length>=8},
  {id:'nd1',n:'Code Breaker',d:'Finish 5 Number Drills',i:'target',k:1,v:'hash',t:()=>cn('num')>=5},
  {id:'fast1',n:'Adrenaline',d:'Play 10 Speed Rounds',i:'bolt',k:1,v:'watch',t:()=>cn('fast')>=10},
@@ -3054,6 +3154,37 @@ document.addEventListener('keydown',e=>{
 const toQ=()=>{S.phase='q';S.qi=0;present();render()};
 const canCheck=()=>{const q=S.queue[S.qi];if(q.type==='choose')return S.sel!==null;if(q.type==='order')return S.placed.length===q.tokens.length;if(q.type==='match')return false;return (S.val||'').trim().length>0};
 const nrm=s=>String(s).toLowerCase().trim().replace(/[.!?,]/g,'').replace(/\s+/g,' ').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+/* English meaning of a German sentence or word, gathered from all course material */
+let ENMAP=null;
+const enKey=t=>String(t).toLowerCase().replace(/[„“”"'’.,!?;:–()-]/g,' ').replace(/\s+/g,' ').trim();
+function enMap(){
+  if(ENMAP)return ENMAP;ENMAP={};
+  const add=(de,en)=>{if(!de||!en)return;const k=enKey(de);if(k&&!ENMAP[k])ENMAP[k]=en};
+  const split=t=>(String(t).match(/[^.!?]+[.!?]+[“”"]?/g)||[]).map(x=>x.trim());
+  const line=(de,en)=>{add(de,en);const a=split(de),b=split(en);if(a.length===b.length)a.forEach((x,i)=>add(x,b[i].replace(/^[“"\s]+|[”"\s]+$/g,'')));
+    const q=String(de).match(/„[^“]*“/g)||[],r=String(en).match(/“[^”]*”/g)||[];if(q.length===r.length)q.forEach((x,i)=>{const d=x.slice(1,-1).replace(/,$/,''),e=r[i].slice(1,-1).replace(/,$/,'');add(d,e);const c=split(d),f=split(e);if(c.length===f.length)c.forEach((y,j)=>add(y,f[j]))})};
+  UNITS.forEach(u=>{u.read.lines.forEach(l=>line(l[1],l[2]));(u.vocab||[]).forEach(w=>{add(say(w),w.tr);add(w.de,w.tr);line(w.ex,w.exTr)})});
+  BOOKS.forEach(b=>b.lines.forEach(l=>line(l[1],l[2])));
+  SENTB.forEach(x=>add(x.de,x.en));
+  NWT.forEach(t=>String(t[2]).split(';').forEach(p=>{const [d,e]=p.split('=');add(d,e);add(d.replace(/^(der|die|das) /,''),e)}));
+  Object.entries({"München": "Munich", "Tom schreibt seinen Namen F-I-S-C-H-E-R.": "Tom spells his name F-I-S-C-H-E-R.", "Von acht bis vier Uhr": "From eight to four o'clock", "Am Mittwoch": "On Wednesday", "Seit drei Monaten": "For three months", "Anna wohnt in Hamburg.": "Anna lives in Hamburg.", "Jan ist älter als Lea.": "Jan is older than Lea.", "Bett, Schrank und Schreibtisch": "Bed, wardrobe and desk", "Neben dem Fenster": "Next to the window", "Ein Bild von Berlin": "A picture of Berlin", "Einen Stuhl": "A chair", "Drei Euro": "Three euros", "Lena bezahlt den ersten Preis.": "Lena pays the first price.", "Der Mann verkauft auch Bücher.": "The man also sells books.", "Sie sucht einen Stuhl.": "She is looking for a chair.", "Einen Blumenstrauß": "A bunch of flowers", "Schwarz, ohne Zucker": "Black, without sugar", "Eier": "Eggs", "Orangensaft": "Orange juice", "Schnitzel mit Pommes und Salat": "Schnitzel with fries and salad", "Ich nehme die Suppe.": "I'll have the soup.", "Mit dem Fahrrad": "By bike", "In einer Buchhandlung": "In a bookshop", "Im Park": "In the park", "Sie geht ins Bett.": "She goes to bed.", "Der Wecker klingelt nicht.": "The alarm clock does not ring.", "Der Bus hat Verspätung.": "The bus is late.", "Er hat sein Geld vergessen.": "He forgot his money.", "Es regnet.": "It is raining.", "Jonas freut sich auf den Freitag.": "Jonas is looking forward to Friday.", "Ihr Handy hat keinen Akku.": "Her phone has no battery.", "Die zweite Straße rechts": "The second street on the right", "Neben der Post": "Next to the post office", "Zehn Minuten": "Ten minutes", "Emma ist schon oft in Hamburg gewesen.": "Emma has been to Hamburg many times.", "Nach München": "To Munich", "Zwanzig Minuten": "Twenty minutes", "Eine warme Jacke": "A warm jacket", "Zwanzig Prozent": "Twenty percent", "Sie sind zu klein und Größe 40 ist ausverkauft.": "They are too small and size 40 is sold out.", "Mit Karte": "By card", "Die Jacke passt Sophie nicht.": "The jacket does not fit Sophie.", "An den Rhein gehen": "Going to the Rhine", "Acht Grad": "Eight degrees", "Paul braucht am Sonntag den Regenschirm.": "Paul needs the umbrella on Sunday.", "Mit dem Zug": "By train", "Sonnig, zwanzig Grad": "Sunny, twenty degrees", "Ein Schnitzel": "A schnitzel", "Eine Tasse kostet zwanzig Euro.": "A cup costs twenty euros.", "Neben Mia": "Next to Mia", "Neles Lieblingsfach ist Mathe.": "Nele's favourite subject is maths.", "Dreimal pro Woche": "Three times a week", "Sie kochen zusammen.": "They cook together.", "Lena und Tim haben gar nichts gemeinsam.": "Lena and Tim have nothing at all in common.", "Sie hat oft Nachtschicht.": "She often has night shifts.", "Etwas mit Technik": "Something with technology", "Frau Klein steht um fünf Uhr auf.": "Mrs Klein gets up at five o'clock.", "Achtunddreißig Grad": "Thirty-eight degrees", "Um halb zehn": "At half past nine", "Zwei und eine Küche": "Two and a kitchen", "In einem Café": "In a café", "Mia mag den Winter nicht.": "Mia does not like winter.", "Viele Grüße, deine Mia.": "Best wishes, your Mia.", "Mit der U-Bahn": "By underground", "Kalt, aber sonnig": "Cold, but sunny", "Fünf Minuten zu Fuß": "Five minutes on foot", "Einen Salat": "A salad", "Eine Tasse für sechs Euro": "A cup for six euros", "Tom versteht im Theater alles.": "Tom understands everything at the theatre.", "Sie ist zu klein": "It is too small", "Sechzig Euro": "Sixty euros", "Jonas kauft die braunen Schuhe.": "Jonas buys the brown shoes.", "Freundlich und lustig": "Friendly and funny", "Um neunzehn Uhr": "At seven in the evening", "Getränke": "Drinks", "Die Party ist am Freitag.": "The party is on Friday.", "Den Dom": "The cathedral", "Ein Eis": "An ice cream", "Nina war auch in Köln.": "Nina was in Cologne too.", "Frau Weber": "Mrs Weber", "Lukas wohnt in Berlin.": "Lukas lives in Berlin.", "Frau Weber sagt „Sie“ zu Lukas.": "Mrs Weber says the formal “Sie” to Lukas.", "Ich heiße Lukas.": "My name is Lukas.", "Du kommst aus Hamburg.": "You come from Hamburg.", "Er wohnt in Berlin.": "He lives in Berlin.", "Wir sind Studenten.": "We are students.", "Woher kommen Sie? – Aus Deutschland.": "Where do you come from? – From Germany.", "Wie heißen Sie?": "What is your name?", "Ich heiße Anna.": "My name is Anna.", "Ich bin 20 Jahre alt.": "I am 20 years old.", "Toms Nummer beginnt mit null eins sieben sechs.": "Tom's number starts with zero one seven six.", "Anna ist neunzehn Jahre alt.": "Anna is nineteen years old.", "fünfzehn": "fifteen", "einundzwanzig": "twenty-one", "sechzehn": "sixteen", "siebenundvierzig": "forty-seven", "Tim hat am Montag Zeit.": "Tim has time on Monday.", "Das Treffen ist am Montag.": "The meeting is on Monday.", "Im Mai ist es warm.": "It is warm in May.", "halb vier": "half past three", "Viertel nach zwei": "quarter past two", "Deutsch, Englisch und ein bisschen Französisch": "German, English and a little French", "Wien ist die Hauptstadt von Deutschland.": "Vienna is the capital of Germany.", "Ich komme aus Deutschland.": "I come from Germany.", "Ich wohne in Österreich.": "I live in Austria.", "Wir fahren nach Berlin.": "We are going to Berlin.", "Lea spricht Englisch.": "Lea speaks English.", "Wien": "Vienna", "Ich spreche Deutsch.": "I speak German.", "Lenas Familie ist sehr groß.": "Lena's family is very big.", "Mein Vater heißt Klaus.": "My father's name is Klaus.", "Dein Kind ist klein.": "Your child is small.", "Er hat zwei Brüder.": "He has two brothers.", "das Kind → die Kinder": "the child → the children", "die Schwester → die Schwestern": "the sister → the sisters", "Du hast einen Bruder.": "You have a brother.", "Ich habe keine Tasche.": "I have no bag.", "das Buch → die Bücher": "the book → the books", "Anna ist zu Hause.": "Anna is at home.", "Ich kaufe einen Ball.": "I buy a ball.", "Der Hund spielt im Park.": "The dog plays in the park.", "Ich sehe den Mann.": "I see the man.", "Jonas’ Zimmer ist groß.": "Jonas' room is big.", "Das Zimmer ist klein.": "The room is small.", "Das Buch liegt auf dem Tisch.": "The book is lying on the table.", "Die Lampe steht neben dem Bett.": "The lamp is next to the bed.", "Die Pflanze steht neben der Lampe.": "The plant is next to the lamp.", "Es gibt einen Schrank.": "There is a wardrobe.", "Es gibt eine Lampe.": "There is a lamp.", "im": "in the (im = in dem)", "Das Bett steht im Zimmer.": "The bed is in the room.", "Mia isst ein Brot mit Ei.": "Mia eats bread with egg.", "Tom hat großen Hunger.": "Tom is very hungry.", "Ich möchte einen Kaffee.": "I would like a coffee.", "Du trinkst Wasser.": "You drink water.", "Er isst ein Brot.": "He eats a bread roll.", "Suppe und Salat": "Soup and salad", "Ich hätte gern eine Suppe.": "I would like a soup.", "Einen Kaffee ohne Milch, bitte.": "A coffee without milk, please.", "Um halb sieben": "At half past six", "Mit dem Bus": "By bus", "Lena lernt abends manchmal Deutsch.": "Lena sometimes studies German in the evening.", "Du liest ein Buch.": "You read a book.", "Sie schläft lange.": "She sleeps late.", "Ich habe kein Auto.": "I have no car.", "Das Essen ist nicht gut.": "The food is not good.", "Er liest gern Bücher.": "He likes reading books.", "Nach Hamburg": "To Hamburg", "Tim fährt allein.": "Tim travels alone.", "Tim ist am Sonntag zu Hause.": "Tim is at home on Sunday.", "Ich fahre morgen mit dem Bus nach Berlin.": "I am going to Berlin by bus tomorrow.", "Lokal (where)": "Local (where)", "Heute lerne ich Deutsch.": "Today I am learning German.", "Ich bleibe zu Hause, weil ich müde bin.": "I am staying at home because I am tired.", "Ich lerne, weil ich Deutsch mag.": "I study because I like German.", "Nach „weil“ steht das Verb am Ende.": "After “weil” the verb goes to the end.", "Ich bin müde, und ich bleibe zu Hause.": "I am tired, and I am staying at home.", "Zum Bahnhof": "To the station", "Wie komme ich zum Bahnhof?": "How do I get to the station?", "Wie komme ich zur Post?": "How do I get to the post office?", "Wie komme ich zum Rathaus?": "How do I get to the town hall?", "Gleis sieben": "Platform seven", "Ich fahre mit dem Zug.": "I go by train.", "Ich fahre mit der Straßenbahn.": "I go by tram.", "Wir fahren zu Fuß.": "We go on foot.", "Eine Jacke": "A jacket", "Siebzig Euro": "Seventy euros", "Was kostet die Jacke?": "What does the jacket cost?", "zwölf Euro fünfzig": "twelve euros fifty", "Bewölkt, mit Regen": "Cloudy, with rain", "Heute regnet es.": "It is raining today.", "Es schneit heute.": "It is snowing today.", "Schreib den Satz!": "Write the sentence!", "Ich spiele Gitarre.": "I play the guitar.", "Ich mache Yoga.": "I do yoga.", "Ich tanze am liebsten.": "I like dancing best.", "Gute Idee!": "Good idea!", "Bei Siemens in München": "At Siemens in Munich", "Lukas mag seinen Chef nicht.": "Lukas does not like his boss.", "Arzt → Ärztin": "doctor (male) → doctor (female)", "Ich arbeite bei Siemens.": "I work at Siemens.", "Ich arbeite als Kellner.": "I work as a waiter.", "Meine Füße tun weh.": "My feet hurt.", "Die Schuhe sind schwarz.": "The shoes are black.", "Der Pullover gefällt mir.": "I like the pullover.", "Ich trage heute eine Mütze.": "I am wearing a hat today.", "Er trägt einen Mantel.": "He is wearing a coat.", "Die Hose passt dir gut.": "The trousers fit you well.", "Ich bin müde.": "I am tired.", "Bist du traurig?": "Are you sad?", "Er hat keine Lust.": "He does not feel like it.", "Wir sind glücklich.": "We are happy.", "Am Freitag": "On Friday", "Um sieben Uhr": "At seven o'clock", "Am Freitag habe ich Geburtstag.": "My birthday is on Friday.", "Die Party ist um acht Uhr.": "The party is at eight o'clock.", "Ich bringe einen Kuchen mit.": "I am bringing a cake.", "Am Samstag": "On Saturday", "Ich habe Fußball gespielt.": "I played football.", "Bist du gestern gekommen?": "Did you come yesterday?", "den Hund": "the dog (accusative)"}).forEach(([d,e])=>add(d,e));
+  return ENMAP;
+}
+function ansMeaning(q){
+  if(q.type==='match'||q.type==='card')return null;
+  const ins=q.ins||'',big=q.big||'',a=q.type==='choose'?q.ans:q.type==='order'?q.tokens.join(' ')+(q.end||''):q.ans[0];
+  const look=t=>t?enMap()[enKey(t)]:'';
+  const pair=(de,en)=>de&&en&&enKey(de)!==enKey(en)?{de,en}:null;
+  if(q.en)return pair(a,q.en);
+  if(/^Build: /.test(ins))return pair(a,ins.slice(7));
+  if(/^(Write This In German|Build This Sentence In German|Type This In German|Type It|How Do You Say|Pick The German Word|Translate And Spell|Write This Number)/.test(ins)&&big)return pair(a,big.replace(/\s*\((with article|plural|with der[^)]*)\)$/,''));
+  if(/Mean\?|Which Number/.test(ins))return pair(big||q.audio,a);
+  const art=ins.match(/^Pick The Article \((.*)\)$/);if(art)return pair(big.replace('___',a),art[1]);
+  if(q.options&&(a===T_F[0]||a===T_F[1])){return pair(big,look(big))||(m=>m?pair(m[1],look(m[1])):null)((q.why||'').match(/[“„]([^”“]+)[”“]/))}
+  const full=big.indexOf('___')>=0?big.replace(/\s*\([^)]*\)\s*$/,'').replace('___',a):a;
+  if(q.mean&&big.indexOf('___')>=0)return pair(full,q.mean);
+  return pair(full,look(full))||pair(q.audio,look(q.audio))||(m=>m?pair(m[1],look(m[1])):null)((q.why||'').match(/[“„]([^”“]+)[”“]/))||pair(a,look(a));
+}
 function check(){
   const q=S.queue[S.qi];if(S.checked||!canCheck())return;
   let ok=false;
@@ -4573,22 +4704,54 @@ function flashBody(){
 }
 function bookStars(id){const d=state.done[id+'.read'];return d?d.stars:0}
 function qsplit(t,en){const re=en?/“([^”]*)”/g:/„([^“]*)“/g,q=[];const rest=t.replace(re,(m,a)=>{q.push(a);return ''}).replace(/^[\s,.–-]+/,'').replace(/\s+/g,' ').trim();return {q:q.join(' ').replace(/[\s,]+$/,''),tag:rest}}
+/* speaker of every quoted sentence in the library books, in order */
+const WHO=(()=>{const R='Rezeptionist',o={},add=(b,t)=>{o[b]={};t.split(';').forEach(x=>{const [i,n]=x.split(':');o[b][i]=n.split(',')})};
+  add('b2','1:Tom;2:'+R+',Tom;3:'+R+';4:Tom,'+R+';5:Tom,'+R+';6:Tom,'+R+';7:Tom,'+R);
+  add('b4','2:Marco;3:Anna;4:Anna,Marco;5:Anna;7:Anna,Marco');add('b6','1:Tom,Tom;7:Freund,Freund');add('b7','3:Lena,Verkäufer;5:Verkäufer');
+  add('b8','6:Oma,Oma');add('b9','6:Mama,Jonas');add('b10','1:Kellner,Paul;3:Mia,Mia;5:Kellner,Paul;7:Paul,Kellner,Paul');
+  add('b13','3:Herr;4:Herr;5:Herr');add('b15','2:Verkäuferin,Verkäuferin,Sophie;4:Verkäuferin,Verkäuferin');add('b16','2:Sprecher;3:Sprecher;5:Mia');
+  add('b17','2:Frau');add('b18','2:Frau Becker');add('b19','3:Lena,Tim;4:Lena,Tim;7:Lena,Lena');add('b21','3:Arzthelferin,Anna;5:Anna,Ärztin;6:Ärztin');
+  add('b23','3:Mann;5:Lena;7:Lena,Tom,Tom');add('b24','2:Mia,Jonas;3:Mia,Jonas');add('b25','3:Frau Klein,Paul;4:Frau Klein,Paul');add('b26','3:Ben,Sophie');add('b27','1:Nina,Leon;6:Leon,Nina');
+  return o})();
+const AVC=['#e5484d','#3b7ff0','#23a26d','#e07b16','#8b5cf6'];
 function storyBody(lines,s){
-  let side=0,out='';
+  const w=(s.u.book&&WHO[s.u.id])||{};
+  const sp=[];lines.forEach(l=>{if(l[0]&&sp.indexOf(l[0])<0)sp.push(l[0])});const multi=sp.length>1;
+  const who=multi?sp.slice():[];
+  const open=k=>!!(s.tr||s.trSet[k]);
+  const trl=(k,en)=>open(k)&&en?'<span class="trl">'+esc(en)+'</span>':'';
+  let out='',card='';
+  const flush=()=>{if(card){out+='<div class="rcard">'+card+'</div>';card=''}};
+  const bubble=(k,name,de,en,say)=>{flush();if(who.indexOf(name)<0)who.push(name);const n=who.indexOf(name);
+    out+='<div class="rl'+(n%2?' r':'')+'"><span class="rav" style="background:'+AVC[n%AVC.length]+'" aria-hidden="true">'+esc(name.charAt(0))+'</span><div class="rcol"><span class="rname" lang="de">'+esc(name)+'</span><div class="rrow"><button class="rbub'+(open(k)?' on':'')+'" data-act="tline" data-i="'+k+'"><span class="de" lang="de">'+esc(de)+'</span>'+trl(k,en)+'</button>'+spkBtn(say)+'</div></div></div>'};
+  const para=(k,de,en,say)=>{card+='<div class="rp"><button class="rtxt" data-act="tline" data-i="'+k+'"><span class="de" lang="de">'+esc(de).replace(/„([^“]*)“/g,'<q>„$1“</q>')+'</span>'+trl(k,en)+'</button>'+spkBtn(say)+'</div>'};
   lines.forEach((l,i)=>{
-    const show=s.tr||s.trSet[i],de=l[1].trim();
-    if(de.charAt(0)==='„'){
-      const dt=de.split(' – '),et=l[2].split(' – ');
-      out+='<div class="dgrp">'+dt.map((t,k)=>{const a=qsplit(t,false),b=et.length===dt.length?qsplit(et[k],true):(k===0?qsplit(l[2],true):null);
-        const me=side++%2===1;
-        return '<div class="dl '+(me?'r':'l')+'"><button class="dbub" data-act="tline" data-i="'+i+'-'+k+'"><span class="de" lang="de">'+esc(a.q)+'</span>'+((s.tr||s.trSet[i+'-'+k])&&b&&b.q?'<span class="trl">'+esc(b.q)+'</span>':'')+(b&&b.q?'<span class="tchip">'+((s.tr||s.trSet[i+'-'+k])?'Hide':'Translate')+'</span>':'')+'</button>'+(a.tag?'<span class="dtag">'+esc(a.tag.replace(/[.]$/,''))+'</span>':'')+'</div>'}).join('')+spkBtn(l[1].replace(/([“”])\s+/g,'$1||'))+'</div>';
-    }else{
-      side=0;
-      const hl=esc(de).replace(/„([^“]*)“/g,'<q>„$1“</q>');
-      out+='<div class="para"><button class="ptxt" data-act="tline" data-i="'+i+'"><span class="de" lang="de">'+hl+'</span>'+(show?'<span class="trl">'+esc(l[2])+'</span>':'')+'<span class="tchip">'+(show?'Hide':'Translate')+'</span></button>'+spkBtn(l[1].replace(/([“”])\s+/g,'$1||'))+'</div>';
+    const de=l[1].trim(),names=w[i];
+    if(multi){bubble(i,l[0],de,l[2],l[1]);return}
+    if(names){
+      const q=de.match(/„[^“]*“/g)||[],e=l[2].match(/“[^”]*”/g)||[];
+      if(q.length===names.length&&e.length===q.length){
+        const g=[];q.forEach((t,k)=>{const d=t.slice(1,-1).replace(/,$/,''),n=names[k],tr=e[k].slice(1,-1).replace(/,$/,'');const last=g[g.length-1];
+          if(last&&last.n===n){last.d+=(/[.!?]$/.test(last.d)?' ':', ')+d;last.e+=(/[.!?]$/.test(last.e)?' ':', ')+tr}else g.push({n,d,e:tr})});
+        g.forEach((x,k)=>bubble(i+'-'+k,x.n,x.d,x.e,x.d));
+        if(s.u.id==='b23'&&i===5)para(i,'Sie findet eine Tasse für sechs Euro.','She finds a cup for six euros.','Sie findet eine Tasse für sechs Euro.');
+        return;
+      }
     }
+    para(i,de,l[2],l[1].replace(/([“”])\s+/g,'$1||'));
   });
+  flush();
   return out;
+}
+function readView(s){
+  const r=s.u.read,bk=!!s.u.book,uc='var(--c'+(bk?((s.u.id.slice(1)|0)-1)%6+1:s.u.n)+')';
+  const words=r.lines.map(l=>l[1]).join(' ').split(/\s+/).length,mins=Math.max(1,Math.round(words/60));
+  const who=[];r.lines.forEach(l=>{if(l[0]&&who.indexOf(l[0])<0)who.push(l[0])});
+  const kind=who.length>1||r.lines.filter(l=>l[1].trim().charAt(0)==='„').length>r.lines.length/2?'Dialogue':bk?'Story':'Text';
+  return '<div class="rhero" style="--uc:'+uc+'"><span class="roundel">'+ICON[bk?(BKICON[s.u.id]||'book'):'read']+'</span><div><p class="eyebrow">'+(bk?'Library · Phase '+s.u.phase:'Reading · Unit '+s.u.n)+'</p><h2>'+esc(r.title)+'</h2><p class="rsub">'+esc(r.ctx)+'</p><div class="rmeta"><span>'+kind+'</span><span>'+words+' words</span><span>about '+mins+' min</span></div></div></div>'+
+    '<div class="rbar"><button class="trbtn" data-act="trtog" aria-pressed="'+!!s.tr+'">'+ICON.read+'<span>'+(s.tr?'Hide All Translations':'Translate All')+'</span></button>'+spkBtn(r.lines.map(l=>l[1]).join('||'))+'</div>'+
+    '<article class="reader" style="--uc:'+uc+'">'+storyBody(r.lines,s)+'</article>'+
+    '<p class="rhint">Tap a sentence to translate just that one.</p>';
 }
 function startBook(id){
   const b=BOOKS.find(x=>x.id===id);if(!b)return;homeScroll=pageY();
@@ -4597,7 +4760,7 @@ function startBook(id){
   S={kind:'lesson',u,key:'read',phase:'read',pg:0,pages:null,queue:qs.map(q=>({...q,_try:0})),qi:0,wrong:0,first:0,total:qs.length,intro:0,tr:!!state.set.trDefault,trSet:{},confirmQuit:false,combo:0,maxCombo:0,bonus:0,pi:0,lastFrac:0};
   render();pageTo(0);
 }
-const BKICON={b1:'user',b2:'flag',b3:'u7',b4:'u2',b5:'u4',b6:'u9',b7:'u15',b8:'star',b9:'u5',b10:'u10',b11:'u7',b12:'alert',b13:'u14',b14:'u19',b15:'u15',b16:'u17',b17:'u14',b18:'u13',b19:'u16',b20:'u20',b21:'u18',b22:'read',b23:'trophy'};
+const BKICON={b1:'user',b2:'flag',b3:'u7',b4:'u2',b5:'u4',b6:'u9',b7:'u15',b8:'star',b9:'u5',b10:'u10',b11:'u7',b12:'alert',b13:'u14',b14:'u19',b15:'u15',b16:'u17',b17:'u14',b18:'u13',b19:'u16',b20:'u20',b21:'u18',b22:'read',b23:'trophy',b24:'flag',b25:'star',b26:'u9',b27:'read'};
 function libraryHTML(){
   const lv=ui.lv.lib||'A1';
   const seg='<div class="seg ptabs" role="group">'+[['A1','Level A1'],['A2','Level A2']].map(t=>'<button data-act="lvl" data-k="lib" data-v="'+t[0]+'" aria-pressed="'+(lv===t[0])+'">'+t[1]+'</button>').join('')+'</div>';
@@ -4671,20 +4834,8 @@ function sessionHTML(){
     const w=s.u.vocab[s.intro],n=s.u.vocab.length;frac=(s.intro+1)/n;
     body='<div class="fcard" style="--uc:var(--c'+s.u.n+')"><div class="fhead"><span class="fpill">Word '+(s.intro+1)+' Of '+n+'</span><span class="fun">Unit '+s.u.n+' · '+esc(s.u.title)+'</span></div><div class="fbody"><div class="wrow"><div class="wword">'+wordHTML(w)+'</div>'+(canSpeak()?'<button class="spk big" data-act="spk" data-t="'+esc(say(w))+'" aria-label="Listen">'+ICON.spk+'</button>':'')+'</div><p class="wtr">'+esc(w.tr)+'</p></div><div class="fex"><span class="flab">In A Sentence</span><p class="fexd" lang="de">'+hl(w)+'</p><p class="fext">'+esc(w.exTr)+'</p></div></div><div class="dots">'+s.u.vocab.map((_,i)=>'<i class="'+(i<=s.intro?'on':'')+'"></i>').join('')+'</div>';
     bottom='<div class="bar-in"><button class="btn wide" data-act="intro-next">'+(s.intro+1<n?'Next':'Start Practice')+'</button></div>';
-  }else if(s.phase==='read'&&s.u.book){
-    const r=s.u.read,mins=Math.max(2,Math.round(r.lines.join(' ').split(' ').length/60)+1);
-    body='<div class="bk-hero" style="--uc:var(--c'+(((s.u.id.slice(1)|0)-1)%6+1)+')"><span class="roundel">'+ICON[BKICON[s.u.id]||'book']+'</span><div><p class="eyebrow">Story · Phase '+s.u.phase+'</p><h2>'+esc(r.title)+'</h2><p>'+esc(r.ctx)+'</p><span class="bk-meta">'+r.lines.length+' pages · about '+mins+' min</span></div></div>'+
-      '<div class="rd-tools" style="margin-top:14px"><button class="trbtn" data-act="trtog" aria-pressed="'+!!s.tr+'">'+ICON.read+'<span>'+(s.tr?'Hide All Translations':'Translate All')+'</span></button>'+spkBtn(r.lines.map(l=>l[1]).join('||'))+'</div>'+
-      '<article class="story" style="--uc:var(--c'+(((s.u.id.slice(1)|0)-1)%6+1)+')">'+storyBody(r.lines,s)+'</article>'+
-      '<p class="rd-ctx" style="font-size:14px;margin-top:10px">Tap a bubble to translate just that one.</p>';
-    bottom='<div class="bar-in"><button class="btn wide" data-act="to-q">Start Questions</button></div>';
   }else if(s.phase==='read'){
-    const r=s.u.read,sp=[];r.lines.forEach(l=>{if(sp.indexOf(l[0])<0)sp.push(l[0])});const multi=sp.length>1;
-    body='<div class="rd-head" style="--uc:var(--c'+s.u.n+')"><span class="eyebrow">'+(s.u.book?'Story · Phase '+s.u.phase:'Reading · Unit '+s.u.n)+'</span><h2 class="rd-title">'+esc(r.title)+'</h2><p class="rd-ctx">'+esc(r.ctx)+'</p></div>'+
-      '<div class="rd-tools"><button class="trbtn" data-act="trtog" aria-pressed="'+!!s.tr+'">'+ICON.read+'<span>'+(s.tr?'Hide All Translations':'Translate All')+'</span></button>'+spkBtn(r.lines.map(l=>l[1]).join('||'))+'</div>'+
-      '<div class="dlg'+(multi?'':' mono')+'">'+r.lines.map((l,i)=>{const side=sp.indexOf(l[0])%2?'b':'a',show=s.tr||s.trSet[i];
-        return '<div class="ln '+side+'"><button class="bub" data-act="tline" data-i="'+i+'">'+(multi?'<span class="who-n">'+esc(l[0])+'</span>':'')+'<span class="de" lang="de">'+esc(l[1])+'</span>'+(show?'<span class="trl">'+esc(l[2])+'</span>':'')+'<span class="tchip">'+(show?'Hide':'Translate')+'</span></button>'+spkBtn(l[1])+'</div>'}).join('')+
-      '</div><p class="rd-ctx" style="font-size:14px">Tap a bubble to see the translation of one line.</p>';
+    body=readView(s);
     bottom='<div class="bar-in"><button class="btn wide" data-act="to-q">Start Questions</button></div>';
   }else if(s.phase==='lis'){
     const w=s.u.vocab[0];
@@ -4701,7 +4852,8 @@ function sessionHTML(){
       const ans=q.type==='choose'?q.ans:q.type==='order'?q.tokens.join(' ')+(q.end||''):q.type==='type'?q.ans[0]:q.type==='spell'?q.ans[0]:'';
       const head=s.ok?(q.type==='match'?'All Matched!':PRAISE[(s.pi-1+PRAISE.length)%PRAISE.length]):'Not Quite';
       const msg=q.type==='match'?'Those words are sticking in your head now.':(s.ok?'':'Correct answer: <b>'+esc(ans)+'</b>');
-      bottom='<div class="bar-in" aria-live="polite"><div class="fb"><span class="fi">'+(s.ok?ICON.check:ICON.cross)+'</span><div><strong>'+head+'</strong><p>'+msg+'</p></div></div>'+(s.timed?'':'<button class="btn wide '+(s.ok?'good':'danger')+'" data-act="cont">Continue</button>')+'</div>';
+      const mn=ansMeaning(q),mh=mn?'<span class="fbm"><b lang="de">'+esc(mn.de)+'</b><i>'+esc(mn.en)+'</i></span>':'';
+      bottom='<div class="bar-in" aria-live="polite"><div class="fb"><span class="fi">'+(s.ok?ICON.check:ICON.cross)+'</span><div><strong>'+head+'</strong><p>'+(mn&&enKey(mn.de)===enKey(ans)?(s.ok?'':'Correct answer:'):msg)+'</p>'+mh+'</div></div>'+(s.timed?'':'<button class="btn wide '+(s.ok?'good':'danger')+'" data-act="cont">Continue</button>')+'</div>';
       cls=s.ok?' good':' bad';
     }else if(q.type==='card')bottom='<div class="bar-in"><button class="btn wide" data-act="cont">Got It</button></div>';
     else if(q.type==='match')bottom='<div class="bar-in"><p class="hintline">Tap A German Word, Then Its Meaning</p></div>';
