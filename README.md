@@ -3,7 +3,7 @@
 A small web app for learning German, written in English.
 I made it because I just started learning German and wanted to study it seriously, a bit like a game.
 
-**Live site:** https://kentpratama.github.io/sprachly/
+**Live site:** https://kentpratama.github.io/Sprachly/
 
 ## Features
 
