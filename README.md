@@ -1,9 +1,9 @@
-# Wegweiser Deutsch
+# Sprachly
 
 A small web app for learning German, written in English.
 I made it because I just started learning German and wanted to study it seriously, a bit like a game.
 
-**Live site:** https://kentpratama.github.io/Wegweiser-Deutsch/
+**Live site:** https://kentpratama.github.io/sprachly/
 
 ## Features
 
@@ -28,8 +28,8 @@ I made it because I just started learning German and wanted to study it seriousl
 ## Run it locally
 
 ```bash
-git clone https://github.com/kentpratama/wegweiser-deutsch.git
-cd wegweiser-deutsch
+git clone https://github.com/kentpratama/sprachly.git
+cd sprachly
 python3 -m http.server 8000
 ```
 
