@@ -1174,7 +1174,7 @@ background:linear-gradient(#1b1840,#1b1840) padding-box,linear-gradient(120deg,#
 :root[data-theme="light"]{--bg:#EEF0FF; --surface:#FFFFFF; --surface2:#E6E8FB; --ink:#17163F; --ink2:#555A85; --line:#D5D8F5; --sb:#A9AEE0}
 :root[data-theme="light"] body{background-image:radial-gradient(520px 380px at 100% 0,#cdb8ff66,transparent),radial-gradient(480px 380px at 0 100%,#a9d4ff66,transparent),radial-gradient(#17163f14 1.2px,transparent 1.2px); background-size:auto,auto,26px 26px; background-attachment:scroll}
 :root[data-theme="light"] .card,:root[data-theme="light"] .pm,:root[data-theme="light"] .stat{box-shadow:0 4px 0 var(--line),0 10px 24px -16px #2a257055}
-:root[data-theme="light"] .nav{background:#fff}
+
 :root[data-theme="light"] .hero{color:#fff}
 
 /* today's goal and weekly xp */
@@ -1201,6 +1201,69 @@ background:linear-gradient(#1b1840,#1b1840) padding-box,linear-gradient(120deg,#
 .xp7 .col.today .fill{background:linear-gradient(#ffd84d,#ff7a3d)}
 .xp7 .gl{border-top-color:var(--accent); opacity:.8}
 .x7n{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:var(--ink2)} .x7n i{width:22px; border-top:2px dashed var(--accent)}
+
+/* ===== menu dock, both themes ===== */
+.nav button:nth-child(1){--nc:#4c7cff} .nav button:nth-child(2){--nc:#9b45ee} .nav button:nth-child(3){--nc:#0fa3b5} .nav button:nth-child(4){--nc:#f2762e}
+.nav button svg{box-sizing:content-box; width:22px; height:22px; padding:6px 14px; border-radius:14px; color:var(--nc); background:color-mix(in srgb,var(--nc) 15%,transparent)}
+.nav button[aria-current="page"],:root[data-theme="light"] .nav button[aria-current="page"]{color:var(--ink); font-weight:800; background:color-mix(in srgb,var(--nc) 16%,transparent)}
+.nav button[aria-current="page"] svg{color:#fff; background:var(--nc); box-shadow:0 4px 0 color-mix(in srgb,var(--nc) 55%,#000)}
+@media (max-width:759px){
+  .nav,:root[data-theme="light"] .nav{left:max(10px,env(safe-area-inset-left,0px)); right:max(10px,env(safe-area-inset-right,0px)); bottom:calc(10px + env(safe-area-inset-bottom,0px)); padding:8px; gap:4px; border:2px solid var(--line); border-radius:26px; background:var(--surface); box-shadow:0 5px 0 var(--line),0 14px 30px -10px #0009}
+  .nav button{padding:6px 2px 5px; gap:5px; border-radius:18px; font-size:12px; min-width:0}
+  .shell{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:760px){
+  .nav button{padding:9px 10px} .nav button svg{width:20px; height:20px; padding:8px; border-radius:12px}
+}
+
+/* header colour runs edge to edge */
+.top{box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax)}
+
+/* ===== light theme ===== */
+:root[data-theme="light"]{--bg:#F3F5FF; --surface:#FFFFFF; --surface2:#E9ECFA; --ink:#14133A; --ink2:#4B5079; --line:#DCE0F5; --sb:#A9AEE0; --accent-deep:#d99a00}
+:root[data-theme="light"] body{background-color:var(--bg); background-image:radial-gradient(620px 420px at 100% -60px,#ffd9662e,transparent),radial-gradient(560px 460px at -80px 45%,#4c7cff1f,transparent); background-attachment:fixed}
+:root[data-theme="light"] .top{background:var(--bg)!important}
+:root[data-theme="light"] .card:not(.who):not(.libhero){background:#fff; border:1.5px solid var(--line); box-shadow:0 2px 0 var(--line),0 14px 30px -22px #2b2f7a66}
+:root[data-theme="light"] .card.daily.goal2{background:linear-gradient(165deg,#fff3c9,#fff 48%)!important; border:2px solid #ffce3a; box-shadow:0 4px 0 #eeb200,0 16px 30px -22px #8a6400}
+:root[data-theme="light"] .goal2 .ringw circle:first-of-type{stroke:#f1e4b4}
+:root[data-theme="light"] .goal2 .wk{background:#fff; box-shadow:inset 0 0 0 1.5px #f0dfa6}
+:root[data-theme="light"] .goal2 .wk.today{background:#ffe694; box-shadow:inset 0 0 0 2px #e6a800}
+:root[data-theme="light"] .g2set{background:#fff; border-color:#eed27a}
+:root[data-theme="light"] .quick button{background:linear-gradient(150deg,color-mix(in srgb,var(--qc) 88%,#fff),var(--qc)); border-color:var(--qc); box-shadow:0 5px 0 color-mix(in srgb,var(--qc) 60%,#000); color:#fff}
+:root[data-theme="light"] .quick button span{background:#fff; color:var(--qc)}
+:root[data-theme="light"] .quick b,:root[data-theme="light"] .quick small{color:#fff; text-shadow:0 1px 2px #0005}
+:root[data-theme="light"] .quick button::after{border-color:#ffffff40}
+:root[data-theme="light"] .pm{background:linear-gradient(135deg,color-mix(in srgb,var(--uc) 26%,#fff),color-mix(in srgb,var(--uc) 8%,#fff)); border:2px solid color-mix(in srgb,var(--uc) 55%,#fff); box-shadow:0 5px 0 color-mix(in srgb,var(--uc) 45%,#fff)}
+:root[data-theme="light"] .stat{background-color:#fff}
+:root[data-theme="light"] .x7s span,:root[data-theme="light"] .xp7 .track{background:#eceffc}
+:root[data-theme="light"] .btn.sec{background:#fff; border:2px solid var(--line); box-shadow:0 4px 0 #c3c8ec}
+:root[data-theme="light"] .seg{background:#e7eafa}
+:root[data-theme="light"] .nwcard{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--tc) 45%,#fff),transparent 72%),#fff}
+:root[data-theme="light"] .run{background:radial-gradient(520px 320px at 85% -40px,#ffd9664d,transparent),radial-gradient(480px 380px at 0 100%,#4c7cff24,transparent),var(--bg)}
+:root[data-theme="light"] .opt:not(.right):not(.wrong),:root[data-theme="light"] .tk{background:#fff; box-shadow:0 4px 0 #cfd4f2}
+
+/* ===== dark theme ===== */
+:root[data-theme="dark"] .card.libhero,:root[data-theme="dark"] .card.who{background:linear-gradient(135deg,#2b55d6,#5a32b4)!important; border-color:#6b55d8; color:#fff}
+:root[data-theme="dark"] .libhero p,:root[data-theme="dark"] .who p{color:#fff}
+:root[data-theme="dark"]{--bg:#0f0d25; --surface:#1d1a43; --line:#3a3580; --ink2:#bcb6e6}
+:root[data-theme="dark"] body{background:var(--bg) radial-gradient(620px 420px at 100% -60px,#6b3fd640,transparent) fixed; background-image:radial-gradient(620px 420px at 100% -60px,#6b3fd640,transparent),radial-gradient(520px 460px at -80px 55%,#2e6cff26,transparent)}
+:root[data-theme="dark"] .top{background:var(--bg)!important}
+:root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 #ffffff14,0 4px 0 #0a081c}
+:root[data-theme="dark"] .quick button{box-shadow:0 5px 0 color-mix(in srgb,var(--qc) 45%,#000)}
+
+/* ===== clear edges, both themes; side menu sits on the page ===== */
+/* one flat page colour, so header and side menu blend in with no visible boxes */
+:root[data-theme="light"] body,:root[data-theme="dark"] body{background:var(--bg); background-image:none}
+:root[data-theme="light"] .top,:root[data-theme="dark"] .top{background:var(--bg)!important; border:0}
+@media (min-width:760px){.nav,:root[data-theme="light"] .nav{background:none; border:0; box-shadow:none}}
+:root[data-theme="light"]{--line:#BEC4EA; --sb:#969DD6}
+:root[data-theme="light"] .card:not(.who):not(.libhero):not(.goal2),:root[data-theme="light"] .side>*:not(.nav){border:2px solid var(--line); box-shadow:0 3px 0 var(--line)}
+:root[data-theme="light"] .stat,:root[data-theme="light"] .badge,:root[data-theme="light"] .phtab,:root[data-theme="light"] .lvtabs button,:root[data-theme="light"] .unit,:root[data-theme="light"] .seg,:root[data-theme="light"] .x7s span,:root[data-theme="light"] .xp7 .track,:root[data-theme="light"] .nwt,:root[data-theme="light"] .tile,:root[data-theme="light"] .namef input{border:2px solid var(--line)}
+:root[data-theme="light"] .opt:not(.right):not(.wrong),:root[data-theme="light"] .tk,:root[data-theme="light"] .field:not(.right):not(.wrong){border:2px solid var(--line)}
+:root[data-theme="light"] .pm{border-color:color-mix(in srgb,var(--uc) 75%,#fff)}
+:root[data-theme="light"] .btn.sec{border-color:var(--line); box-shadow:0 4px 0 var(--sb)}
+:root[data-theme="light"] .gbtn{border:2px solid var(--line); box-shadow:0 4px 0 var(--sb)}
+:root[data-theme="dark"]{--line:#46409a}
 </style>
 <!--LP-->
 <style>
@@ -3136,7 +3199,7 @@ const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
 
 /* ---------- state ---------- */
 const LS='wegweiser-deutsch-v2';
-const DEF_SET=()=>({theme:'system',sound:true,haptics:true,music:true,speed:'normal',goal:30,trDefault:false});
+const DEF_SET=()=>({theme:'dark',sound:true,haptics:true,music:true,speed:'normal',goal:30,trDefault:false});
 const blank=()=>({fast:{},v:3,name:'',xp:0,streak:0,best:0,last:'',daily:{},done:{},cards:{},nv:{},badges:{},perfect:0,reviews:0,cnt:{},set:DEF_SET(),jump:0,onboard:false,gate:0,ts:0,epoch:0});
 const norm=r=>{const b=blank();if(r&&typeof r==='object'){for(const k in b){if(r[k]!==undefined&&k!=='set')b[k]=r[k]}if(r.set&&typeof r.set==='object')b.set=Object.assign(DEF_SET(),r.set);if(r.onboard===undefined&&((r.xp||0)>0||Object.keys(r.done||{}).length))b.onboard=true;if(r.gate===undefined&&b.onboard)b.gate=1}return b};
 let state=(()=>{try{return norm(JSON.parse(localStorage.getItem(LS)))}catch(e){return blank()}})();
@@ -3144,7 +3207,10 @@ function grantJump(){UNITS.forEach(u=>{if(u.n<=state.jump)u.vocab.forEach(w=>{if
 grantJump();
 const save=()=>{state.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}queuePush()};
 const goal=()=>+state.set.goal>=50?+state.set.goal:100;
-function applyTheme(){if(state.look!==26){state.look=26;state.set.theme='dark'}const r=document.documentElement,t=state.set.theme;if(t==='light'||t==='dark')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme')}
+const darkMq=window.matchMedia('(prefers-color-scheme: dark)');
+/* "system" is resolved to the same dark or light theme the buttons use */
+function applyTheme(){const c=state.set.theme,t=c==='light'||c==='dark'?c:(darkMq.matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}
+if(darkMq.addEventListener)darkMq.addEventListener('change',applyTheme);
 applyTheme();
 const streakNow=()=>(state.last===today()||state.last===addDays(-1))?state.streak:0;
 const todayXp=()=>state.daily[today()]||0;
